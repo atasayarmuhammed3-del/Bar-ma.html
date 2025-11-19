@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Biraz Konuşabilir miyiz?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffb3c6, #ffdde1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: #333;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: fadeIn 1.2s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 { color: #ff5e78; margin-bottom: 10px; }
+  p { font-size: 1.1rem; line-height: 1.5; }
+  
+  .button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #ff5e78;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    display: inline-block;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+  }
+
+  .button:hover { background: #ff8797; }
+  .button.no { background: #666; }
+
+  @keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    50% { transform: translateY(-50px) rotate(15deg); opacity: 0.8; }
+    100% { transform: translateY(-100vh) rotate(30deg); opacity: 0; }
+  }
+
+  #hearts { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+
+  #fullScreenMessage {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  #fullScreenMessage.show { opacity: 1; pointer-events: auto; }
+
+  #fullScreenMessage h2 { color: #ff5e78; font-size: 2rem; margin-bottom: 15px; }
+  #fullScreenMessage p { font-size: 1.2rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>Minel 🤍</h1>
+  <p>
+    Son birkaç gündür ilgisiz davrandığım için gerçekten çok üzgünüm.<br><br>
+    Seni kırmak hiç istemezdim ve bunu telafi etmek için elimden geleni 
+    yapacağıma söz veriyorum. Bundan sonra sana daha fazla ilgi gösterecek, 
+    seni daha çok dinleyecek ve değerini her fırsatta hatırlatacağım.
+    <br><br>
+    Benimle barışır mısın? ❤️
+  </p>
+
+  <div style="margin-top:20px; display:flex; justify-content:space-around;">
+    <button id="yesBtn" class="button">Evet 💕</button>
+    <button id="noBtn" class="button no">Hayır</button>
+  </div>
+</div>
+
+<div id="hearts"></div>
+
+<div id="fullScreenMessage">
+  <h2>Minel 🤍</h2>
+  <p>Seni gerçekten çok seviyorum.<br>Kalbimdeki yerin hep aynı ve değişmeyecek.<br>Benimle olduğun için çok şanslıyım. ❤️</p>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const heartsContainer = document.getElementById('hearts');
+const fullMessage = document.getElementById('fullScreenMessage');
+
+let yesScale = 1;
+
+// Hayır butonuna basıldığında Evet butonunu yavaşça büyüt
+noBtn.onclick = () => {
+  yesScale += 0.2;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  yesBtn.style.transition = "transform 0.3s ease";
+
+  if (yesScale >= 6) { // ekranı kaplayacak boyut
+    yesBtn.style.position = 'fixed';
+    yesBtn.style.top = '50%';
+    yesBtn.style.left = '50%';
+    yesBtn.style.transform = 'translate(-50%, -50%) scale(6)';
+    yesBtn.style.fontSize = '80px';
+    yesBtn.style.zIndex = '2';
+  }
+};
+
+// Evet butonuna basıldığında kalp animasyonu ve mesaj göster
+yesBtn.onclick = () => {
+  // Kalpler
+  for (let i = 0; i < 100; i++) {
+    const heart = document.createElement("div");
+    heart.textContent = "❤️";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    heart.style.fontSize = Math.random() * 30 + 20 + "px";
+    heart.style.opacity = Math.random();
+    heart.style.animation = `float ${2 + Math.random()*3}s ease forwards`;
+    heart.style.animationDelay = `${Math.random()*2}s`;
+    heartsContainer.appendChild(heart);
+  }
+
+  // Mesajı göster
+  setTimeout(() => {
+    fullMessage.classList.add('show');
+  }, 800);
+};
+</script>
+</body>
